@@ -596,7 +596,7 @@ const STAYS={
   },
   nest:{
     name:"Munnar Forest Nest",full:"Munnar Forest Nest · Cottages & Safari Tents",place:"Karadipara · Munnar",select:3,
-    local:"images/forest-nest/",ids:["nest-01","nest-02","nest-03","nest-04","nest-05","nest-06","nest-07","nest-08","nest-09","nest-10","nest-11","nest-12","nest-13","nest-14"],
+    local:"forestnest/",ids:["WhatsApp Image 2026-12-04 at 2.14.08 PM (1).jpeg","WhatsApp Image 2026-12-04 at 2.14.09 PM.jpeg","WhatsApp Image 2026-12-04 at 2.14.04 PM.jpeg","WhatsApp Image 2026-12-04 at 2.13.53 PM.jpeg","WhatsApp Image 2026-12-04 at 2.14.08 PM.jpeg","WhatsApp Image 2026-12-04 at 2.14.07 PM (1).jpeg","WhatsApp Image 2026-12-04 at 2.14.00 PM.jpeg","WhatsApp Image 2026-12-04 at 2.14.06 PM.jpeg","WhatsApp Image 2026-12-04 at 2.13.55 PM.jpeg","WhatsApp Image 2026-12-04 at 2.13.57 PM.jpeg","WhatsApp Image 2026-12-04 at 2.14.02 PM.jpeg","WhatsApp Image 2026-12-04 at 2.13.57 PM (1).jpeg","WhatsApp Image 2026-12-04 at 2.13.58 PM (1).jpeg","WhatsApp Image 2026-12-04 at 2.13.58 PM.jpeg"],
     hero:0,gal:[1,2,3,4,5],order:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],
     chips:["Cottages","Safari tents","Forest setting","Garden walks","Misty nights"],
     rating:"",reviews:"",
@@ -604,11 +604,11 @@ const STAYS={
     beds:[["Cottage rooms","Double bed, private bathroom"],["Safari tents","Double bed, sit-out with chairs"]],
     facts:[["Stay types","Cottages & tents"],["Setting","Forest hillside"],["Location","Karadipara, Munnar"],["Directions","Google Maps"]],
     amen:["Forest views","Safari tents","Cottage rooms","Sitting area","Garden & stone paths","Outdoor benches","Parking","Night lighting"],
-    revs:[],video:"images/forest-nest/nest-tents.mp4",poster:"images/forest-nest/nest-tents-poster.jpg",
+    revs:[],video:"forestnest/"+encodeURIComponent("WhatsApp Video 2026-12-04 at 2.14.09 PM.mp4"),poster:"forestnest/"+encodeURIComponent("WhatsApp Image 2026-12-04 at 2.14.09 PM.jpeg"),
     map:"https://maps.app.goo.gl/Y5ytBxZx8BkBB6mn7"
   }
 };
-const src=(k,i,w)=>STAYS[k].local?`${STAYS[k].local}${STAYS[k].ids[i]}.jpg`:CDN(STAYS[k].host,STAYS[k].ids[i],w);
+const src=(k,i,w)=>STAYS[k].local?`${STAYS[k].local}${encodeURIComponent(STAYS[k].ids[i])}`:CDN(STAYS[k].host,STAYS[k].ids[i],w);
 const card=(k,here)=>{const s=STAYS[k];return `<button class="scard rv" data-stay="${k}">${here?'<span class="here">You are here</span>':''}<img src="${src(k,s.hero,960)}" alt="${s.name}" loading="lazy"><span class="in"><small>${s.place}</small><h4>${s.name}</h4><p>${s.chips.slice(0,3).join(' · ')}</p><span class="go">Explore stay →</span></span></button>`};
 document.getElementById('sgrid').innerHTML=card('heritage',true)+card('cottage')+card('forest')+card('nest');
 
