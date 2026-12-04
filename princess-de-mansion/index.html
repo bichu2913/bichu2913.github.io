@@ -233,53 +233,125 @@ h2.title em{color:var(--gold)}
 #stay{position:fixed;inset:0;z-index:90;background:var(--cream);overflow-y:auto;overflow-x:hidden;transform:translateY(100%);transition:transform .8s var(--ease);-webkit-overflow-scrolling:touch}
 #stay.open{transform:none}
 body.lock{overflow:hidden}
-.sbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 5vw;background:rgba(244,238,227,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(42,33,25,.08)}
+.sbar{position:fixed;top:0;left:0;right:0;z-index:95;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 5vw;color:#fff;transition:background .4s,color .4s,padding .4s;pointer-events:none}
+.sbar>*{pointer-events:auto}
+#stay:not(.open) .sbar{display:none}
+.sbar.solid{background:rgba(244,238,227,.94);backdrop-filter:blur(12px);color:var(--ink);padding:12px 5vw;box-shadow:0 1px 0 rgba(0,0,0,.06)}
 .sbar .back{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.sbar .back span{width:38px;height:38px;border-radius:50%;border:1px solid rgba(42,33,25,.25);display:grid;place-items:center;font-size:16px}
-.sbar .nm{font-family:var(--serif);font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar .back span{width:40px;height:40px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:16px;background:rgba(0,0,0,.15)}
+.sbar.solid .back span{background:none}
+.sbar .nm{font-family:var(--serif);font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:.4s}
+.sbar.solid .nm{opacity:1}
 @media(max-width:600px){.sbar .nm{display:none}.sbar .btn{padding:10px 16px;font-size:10px}}
-.shero{position:relative;height:78svh;min-height:460px;color:#fff;overflow:hidden}
-.shero img{position:absolute;inset:0;transform:scale(1.1);transition:transform 6s var(--ease)}
-#stay.open .shero img{transform:none}
-.shero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 30%,rgba(0,0,0,.72))}
-.shero .in{position:absolute;z-index:2;left:5vw;right:5vw;bottom:7vh}
-.shero h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7vw,96px);line-height:.98;max-width:14ch;margin-top:12px}
-.shero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.shero .chips span{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;font-size:12px}
-.sbody{padding:clamp(60px,9vw,110px) 0}
-.sgal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;aspect-ratio:2.2;margin-top:clamp(50px,7vw,80px)}
-.sgal div{overflow:hidden;border-radius:4px;cursor:zoom-in}
+/* hero */
+.shero{position:relative;height:100svh;min-height:560px;color:#fff;overflow:hidden}
+.shero img{position:absolute;inset:0;transform:scale(1.18);transition:transform 9s var(--ease);filter:saturate(.9)}
+#stay.open .shero img{transform:scale(1)}
+.shero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,12,.5) 0%,rgba(10,15,12,.12) 28%,rgba(10,15,12,.45) 58%,rgba(10,15,12,.88) 100%)}
+.shero .in{position:absolute;z-index:2;left:5vw;right:5vw;bottom:8vh;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.shero .eyebrow{color:var(--gold2)}
+.shero h2{font-family:var(--serif);font-weight:400;font-size:clamp(46px,9vw,124px);line-height:.95;max-width:12ch;margin-top:14px}
+.shero h2 span{display:block;overflow:hidden}.shero h2 span i{display:block;font-style:normal;transform:translateY(110%);transition:transform 1.3s .25s var(--ease)}
+#stay.open .shero h2 span i{transform:none}
+.shero .tag{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.4vw,28px);color:rgba(255,255,255,.9);margin-top:14px;max-width:30ch}
+.shero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.shero .chips span{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 14px;font-size:12px}
+.shero .rbadge{position:absolute;z-index:2;right:5vw;top:96px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 16px;text-align:center}
+.shero .rbadge b{display:block;font-family:var(--serif);font-size:28px;font-weight:500;line-height:1}
+.shero .rbadge small{font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+/* intro */
+.sintro{padding:clamp(80px,12vw,150px) 0 clamp(60px,9vw,110px);text-align:center}
+.sintro p.big{font-family:var(--serif);font-size:clamp(26px,3.8vw,48px);line-height:1.25;max-width:24ch;margin:20px auto 0}
+.sfacts{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,5vw,70px);margin-top:50px}
+.sfacts div{text-align:center}
+.sfacts b{display:block;font-family:var(--serif);font-size:clamp(38px,5vw,56px);font-weight:400;line-height:1}
+.sfacts small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+/* sticky story */
+.sstory{position:relative;background:#0f1611}
+.sstage{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}
+.sscene{position:absolute;inset:0;opacity:0;transition:opacity 1.1s var(--ease)}
+.sscene.on{opacity:1}
+.sscene img{transform:scale(1.12);transition:transform 6s var(--ease);filter:saturate(.88)}
+.sscene.on img{transform:scale(1)}
+.sscene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,.08) 45%,rgba(0,0,0,.75))}
+.sscene .cap{position:absolute;z-index:3;left:5vw;bottom:10vh;max-width:min(560px,86vw)}
+.sscene .cap>*{opacity:0;transform:translateY(24px);transition:1s var(--ease)}
+.sscene.on .cap>*{opacity:1;transform:none}
+.sscene.on .cap h3{transition-delay:.15s}.sscene.on .cap p{transition-delay:.3s}
+.sscene .cap .eyebrow{color:var(--gold2)}
+.sscene .cap h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.5vw,72px);line-height:1;margin-top:12px}
+.sscene .cap p{margin-top:14px;font-size:15px;line-height:1.7;opacity:.88;max-width:420px}
+.sdots{position:absolute;z-index:4;right:5vw;bottom:10vh;display:flex;flex-direction:column;gap:10px}
+.sdots i{width:2px;height:26px;background:rgba(255,255,255,.3);transition:.4s}
+.sdots i.on{background:var(--gold2);height:44px}
+/* highlights */
+.shl{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(42,33,25,.12);border-top:1px solid rgba(42,33,25,.12);border-bottom:1px solid rgba(42,33,25,.12);margin-top:40px}
+@media(max-width:900px){.shl{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.shl{grid-template-columns:1fr}}
+.shl div{background:var(--cream);padding:30px 24px 30px 0}
+.shl .ic{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);margin-bottom:18px}
+.shl .ic svg{width:20px;height:20px}
+.shl h5{font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.15}
+.shl p{font-size:14px;line-height:1.7;color:var(--muted);margin-top:8px}
+/* rooms */
+.sroom{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
+.sroom .rm{cursor:zoom-in}
+.sroom .ph{aspect-ratio:4/5;border-radius:6px;overflow:hidden}
+.sroom .ph img{transition:transform 1.2s var(--ease)}.sroom .rm:hover img{transform:scale(1.06)}
+.sroom h4{font-family:var(--serif);font-weight:500;font-size:26px;margin-top:14px}
+.sroom p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.6}
+/* gallery */
+.sgal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;aspect-ratio:2.2;margin-top:34px}
+.sgal div{overflow:hidden;border-radius:4px;cursor:zoom-in;position:relative}
 .sgal div:first-child{grid-row:1/3}
 .sgal img{transition:transform 1s var(--ease)}.sgal div:hover img{transform:scale(1.05)}
+.sgal .more{position:absolute;right:12px;bottom:12px;background:rgba(244,238,227,.92);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:.06em}
 @media(max-width:700px){.sgal{grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto}.sgal div{aspect-ratio:1}.sgal div:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}}
 .sall{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:10px;padding-bottom:8px;scrollbar-width:thin}
-.sall div{flex:0 0 150px;aspect-ratio:1;border-radius:4px;overflow:hidden;scroll-snap-align:start;cursor:zoom-in}
-.sinfo{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(40px,6vw,80px);margin-top:clamp(60px,8vw,100px)}
-@media(max-width:860px){.sinfo{grid-template-columns:1fr}}
-.sinfo .lead{margin-top:14px}
-.sinfo .lead + .lead{margin-top:14px}
-.beds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:30px}
-.beds div{border:1px solid rgba(42,33,25,.15);border-radius:6px;padding:18px}
-.beds b{display:block;font-family:var(--serif);font-size:22px;font-weight:500}
-.beds small{font-size:12px;color:var(--muted)}
-.ssum{background:var(--cream2);border-radius:8px;padding:28px;align-self:start;position:sticky;top:90px}
-.ssum .rate{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-size:40px}
-.ssum .rate small{font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:.05em}
-.ssum ul{list-style:none;margin:18px 0 24px;border-top:1px solid rgba(42,33,25,.12)}
-.ssum li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid rgba(42,33,25,.12);font-size:14px}
-.ssum li span:first-child{color:var(--muted)}
-.ssum .btn{width:100%;justify-content:center}
-.ssum .btn + .btn{margin-top:10px;background:none;border:1px solid rgba(42,33,25,.25);color:var(--ink)}
-.samen{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.samen span{border:1px solid rgba(42,33,25,.2);border-radius:999px;padding:9px 16px;font-size:13px}
-.srev{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-@media(max-width:860px){.srev{grid-template-columns:1fr}}
-.srev blockquote{background:#fff;border-radius:8px;padding:26px;font-family:var(--serif);font-size:21px;line-height:1.4}
-.srev cite{display:block;margin-top:14px;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.sh3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,44px);margin-top:clamp(60px,8vw,90px)}
-.svid{margin-top:24px;border-radius:8px;overflow:hidden;background:#000;max-width:520px}
+.sall div{flex:0 0 120px;aspect-ratio:1;border-radius:4px;overflow:hidden;scroll-snap-align:start;cursor:zoom-in}
+/* dark amenities */
+.sdark{background:var(--olive);color:var(--cream);padding:clamp(80px,11vw,140px) 0;margin-top:clamp(80px,11vw,140px)}
+.sdark .eyebrow{color:var(--gold2)}.sdark .lead{color:rgba(244,238,227,.75)}
+.sdark h2.title em{color:var(--gold2)}
+.sam{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 40px;margin-top:44px}
+@media(max-width:900px){.sam{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sam{grid-template-columns:1fr}}
+.sam h6{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:500;padding-bottom:10px;border-bottom:1px solid rgba(244,238,227,.15);margin-bottom:12px}
+.sam li{list-style:none;font-size:15px;line-height:1.5;padding:6px 0;display:flex;gap:10px}
+.sam li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold2);margin-top:9px;flex:0 0 5px}
+/* reviews */
+.srevs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;padding:0 5vw 10px;scrollbar-width:none}
+.srevs::-webkit-scrollbar{display:none}
+.srevs blockquote{flex:0 0 min(420px,82vw);scroll-snap-align:start;background:#fff;border-radius:8px;padding:30px;font-family:var(--serif);font-size:22px;line-height:1.4;display:flex;flex-direction:column;justify-content:space-between}
+.srevs blockquote::before{content:"“";font-size:64px;line-height:.6;color:var(--gold);display:block;height:30px}
+.srevs cite{display:block;margin-top:20px;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.srs{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.srs .score{font-family:var(--serif);font-size:64px;line-height:1}
+.srs .score small{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-top:6px}
+/* where + rules */
+.swhere{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);margin-top:clamp(80px,11vw,140px)}
+@media(max-width:860px){.swhere{grid-template-columns:1fr}}
+.snear li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid rgba(42,33,25,.12);font-size:15px}
+.snear li b{font-family:var(--serif);font-size:22px;font-weight:500}
+.snear li span{color:var(--muted);white-space:nowrap}
+.srules{background:var(--cream2);border-radius:8px;padding:30px;align-self:start}
+.srules li{list-style:none;padding:10px 0;border-bottom:1px solid rgba(42,33,25,.1);font-size:14px;display:flex;justify-content:space-between;gap:12px}
+.srules li span:first-child{color:var(--muted)}
+.srules li:last-child{border:0}
+.svid{margin-top:34px;border-radius:8px;overflow:hidden;background:#000;max-width:520px}
 .svid video{display:block;width:100%;max-height:80vh}
-.snext{margin-top:clamp(70px,9vw,110px);padding-top:40px;border-top:1px solid rgba(42,33,25,.12)}
+/* book band */
+.sbook{position:relative;color:#fff;padding:clamp(100px,14vw,170px) 0;margin-top:clamp(80px,11vw,140px);overflow:hidden;text-align:center}
+.sbook img{position:absolute;inset:0;filter:saturate(.85)}
+.sbook::before{content:"";position:absolute;inset:0;background:rgba(14,20,16,.66);z-index:1}
+.sbook .wrap{position:relative;z-index:2}
+.sbook h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,78px);line-height:1}
+.sbook h2 em{color:var(--gold2)}
+.sbook p{max-width:46ch;margin:18px auto 0;line-height:1.7;opacity:.85}
+.sbook .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.sh3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1.05}
+.sh3 em{color:var(--gold)}
+.snext{padding:clamp(70px,9vw,110px) 0}
 .snext .sgrid{margin-top:24px}
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:120;background:rgba(10,14,11,.95);display:none;align-items:center;justify-content:center}
@@ -554,58 +626,83 @@ document.querySelectorAll('img[data-p]').forEach(img=>{
 
 /* ===== Stays ===== */
 const CDN=(h,id,w)=>`https://a0.muscache.com/im/pictures/hosting/Hosting-${h}/original/${id}.jpeg?im_w=${w||1200}`;
+const IC={leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19 14 10"/></svg>',chef:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 14v5h10v-5"/><path d="M7 14a4 4 0 1 1 2-7.5A4 4 0 0 1 17 7a3.5 3.5 0 0 1 0 7z"/></svg>',fire:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21c4 0 6-3 6-6 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-3 5-3 8 0 3 2 6 6 6z"/></svg>',wifi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>',bed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.5"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg>',paw:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5-2 3-4 3-4 0-4-3z"/></svg>',tent:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4 2 20h20z"/><path d="M12 4v16M9 20l3-6 3 6"/></svg>',key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>'};
+const MEALS={t:"Chef-cooked meals",d:"Breakfast, lunch, dinner or a barbecue, cooked fresh by Febin, a chef with star-hotel experience, on request.",i:"chef"};
+const FIRE={t:"Bonfire, DJ & barbecue",d:"Evenings by the fire with music and grilled food, arranged for your group on request.",i:"fire"};
 const STAYS={
   heritage:{
-    name:"Heritage Villa",full:"Princess de Mansion Heritage 2BHK",place:"Letchmi Estate · 11 km from Munnar",select:0,
-    host:"1790234001103730967",ids:IDS,hero:0,
-    gal:[0,3,11,16,20],order:[0,23,3,16,11,10,9,12,2,1,4,7,8,24,25,13,17,14,15,18,19,5,6,21,22],
+    name:"Heritage Villa",full:"Princess de Mansion · Heritage 2BHK",place:"Letchmi Estate · 11 km from Munnar",select:0,
+    host:"1790234001103730967",ids:IDS,hero:0,tag:"Step into the charm of a bygone era.",
+    badge:["5.0","Guest favourite"],
     chips:["2 bedrooms","3 beds","2 bathrooms","3 balconies","97 Mbps Wi-Fi"],
-    rating:"5.0",reviews:"Guest favourite",
-    text:["Step into the charm of a bygone era at our 2BHK heritage villa in Letchmi Estate, a warm and inviting retreat surrounded by the serenity of nature.","Perfect for families and friends looking for an authentic, peaceful getaway, the villa blends traditional heritage character with modern comfort. Three balconies, a kitchen and a workspace make it easy to settle in."],
-    beds:[["Bedroom 1","1 king bed"],["Bedroom 2","1 queen bed"],["Living room","1 single bed"]],
-    facts:[["Guests","Families & friends"],["Bedrooms","2"],["Bathrooms","2 private"],["Wi-Fi","97 Mbps"],["Parking","Free, on property"]],
-    amen:["Mountain view","Kitchen","Dedicated workspace","3 balconies","Free parking","Lockable bedrooms","Homemade meals on request","Bonfire & barbecue","DJ music"],
-    revs:[],
-    airbnb:"https://www.airbnb.co.in/rooms/1790234001103730967"
+    intro:"A warm 2BHK heritage villa inside a private estate, where traditional character meets modern comfort and three balconies open onto the hills.",
+    facts:[["2","Bedrooms"],["3","Beds"],["2","Bathrooms"],["3","Balconies"]],
+    story:[[23,"Arrive","Hidden in the estate","Inside the private Pulimoottil estate at Letchmi Estate, wrapped in old trees and silence."],[3,"Morning","Wake up to the valley","Open the balcony doors to cool mountain air and mist over the hills."],[11,"Rest","Rooms for slow days","A king room and a queen room, each with its own private bathroom."],[20,"Evening","Nights by the fire","Bonfire, barbecue and music, arranged for you on request."]],
+    hl:[{t:"Heritage character",d:"Wooden doors, warm colours and old-world details, with modern comfort throughout.",i:"home"},MEALS,FIRE,{t:"Work from the hills",d:"Fast 97 Mbps Wi-Fi and a dedicated workspace, if you need to stay connected.",i:"wifi"}],
+    rooms:[[10,"The King Room","1 king bed · private bathroom · mountain view"],[9,"The Queen Room","1 queen bed · private bathroom"],[12,"The Living Room","Single day bed, sofa and seating"],[16,"The Balconies","Three private balconies, two off the bedrooms"]],
+    gal:[0,3,11,16,20],order:[0,23,3,16,11,10,9,12,2,1,4,7,8,24,25,13,17,14,15,18,19,5,6,21,22],
+    amen:{"Scenic views":["Mountain view","3 private balconies"],"Bedroom & laundry":["Washing machine","Extra pillows & blankets","Iron","Hangers & clothes storage","Bed linen","Lock on bedroom door"],"Kitchen & dining":["Kitchen","Fridge","Cooking basics","Homemade meals on request"],"Entertainment":["32\" HDTV with Netflix, Prime Video, Disney+ & Apple TV","Bonfire, DJ & barbecue on request"],"Work & family":["Fast Wi-Fi · 97 Mbps","Dedicated workspace","Cot for little ones"],"Arrival & parking":["Host greets you","Private entrance","Free parking on premises","Outdoor furniture"]},
+    score:["5.0","Guest rating · 7 reviews"],
+    revs:[["Mithun is a wonderful host who made them feel so comfortable and at home that they never once felt they were away from home.","Deepak"],["Mithun’s place was beautiful! The location was amazing, and Mithun was a wonderful host.","Wanda"],["The property offers a peaceful atmosphere, beautiful surroundings, and a relaxing experience away from the busy city.","Naveen"],["Mithun went out of his way to help us whenever we called, no matter the time. We felt very well taken care of.","Sai Sukesh Reddy"],["The apartment was super cozy, neat, and clean, and we really enjoyed spending quality family time here.","Vinu"]],
+    near:[["Munnar Town","11 km"],["Inside Letchmi Estate","Private estate"],["Tea estate drive","On the way in"]],
+    rules:[["Pets","Allowed"],["Smoking","Outdoors only"],["Quiet hours","Respected"],["Check-in","Host greets you"],["Winter","Can drop below 0°C"]],
+    airbnb:"https://www.airbnb.co.in/rooms/1790234001103730967",book:16
   },
   cottage:{
-    name:"Princess Cottage",full:"Princess Cottage Exclusive 3BHK",place:"Anachal · Munnar",select:1,
+    name:"Princess Cottage",full:"Princess Cottage · Exclusive 3BHK",place:"Anachal · Munnar",select:1,
     host:"1827314678322926915",ids:["28256be3-55db-44ae-bab0-14050788bfac","5231b02d-dae5-4100-b103-9c1f5c789946","f5a000b9-3f5d-44be-b343-09f0f5a5614f","8dab8405-750e-48fb-9865-bcc6d5ca61dc","8afe0878-79d0-4346-8c3a-c86711914cdb","8c401bb8-14b2-4cc3-a84e-b6f29dd2d3ae","f6cf3b04-77e6-4976-a0f9-747b3d72ed95","7857e59b-3c37-4d9d-a980-b1988c90ca72","b9e9d8d5-097f-4b48-843f-903c57baaedd","ce2286f8-c2f8-400b-9b0e-d4a7c555099c","2553a5c6-a122-4a8f-a05d-27a255d252f0","2718f060-e874-4e29-a289-c8a7158a5c71","4c981d0b-7dfc-445d-a158-10e32c6711be","8437b99f-c92f-401c-9b64-cf5f48077aac","304c6d18-b2e2-4ed1-93e8-7b5b368777cd","87abcc7a-b3d1-4a04-833c-20226a433392","55b1bc2a-0f43-42bc-abb5-5c388a2de2c5","e04f74e9-25d1-4e33-8c17-c2fb1b026fbe","9a472ea9-00f0-4dae-8050-c2d3ade80cba","91789ae0-5948-42ea-883f-d1784987e7a0","50e5f5cb-518e-438b-aff8-aa14aef13e48","def84b11-97b7-4ebb-aba0-811221f76bbd","0e9affe0-3be4-4348-932d-341fdeb69dbe","e5bf2c9d-bff2-4363-aee4-d1a3aee6828b","21485fc6-ef79-4bfd-8612-dbfaeb283b9e","f6940a02-d053-46c1-8f5d-bf9252a6548f","8154f469-567d-4603-9c98-6c0a85f84f50"],
-    hero:0,gal:[1,3,2,19,23],order:[0,1,6,26,3,19,21,22,7,2,8,9,12,13,15,16,17,18,10,4,23,11,14,20,24],
-    chips:["8 guests","3 bedrooms","3 bathrooms","213 Mbps Wi-Fi","Pets welcome"],
-    rating:"New",reviews:"New listing",
-    text:["Escape to our beautiful private 3BHK home, surrounded by breathtaking mountain views and peaceful natural beauty.","Enjoy spacious bedrooms, a comfortable living area and a big dining hall, perfect for families and friends. Wake up to fresh mountain air, admire the scenery and make unforgettable memories in your own private retreat."],
-    beds:[["Bedroom 1","1 bed"],["Bedroom 2","1 bed"],["Bedroom 3","1 bed"]],
-    facts:[["Guests","Up to 8"],["Bedrooms","3"],["Bathrooms","3"],["Wi-Fi","213 Mbps"],["Pets","Welcome"]],
-    amen:["Entire home","Mountain views","Dining hall","Kitchen","Fast Wi-Fi","Pets welcome","Parking","Garden"],
-    revs:[],
-    airbnb:"https://www.airbnb.co.in/rooms/1827314678322926915"
+    hero:0,tag:"Your own private home in the hills.",
+    badge:["New","On Airbnb"],
+    chips:["Up to 8 guests","3 bedrooms","3 bathrooms","213 Mbps Wi-Fi","Pets welcome"],
+    intro:"A private 3BHK home for families and friends, with spacious bedrooms, a big dining hall, a full kitchen and mountain air all around.",
+    facts:[["8","Guests"],["3","Bedrooms"],["3","Bathrooms"],["213","Mbps Wi-Fi"]],
+    story:[[0,"Arrive","Lights on in Anachal","Your own cottage, lit up and waiting at the end of the drive."],[1,"Evening","Space to gather","An entire home with room for the whole group, inside and out."],[19,"Together","Long dinners","A big dining hall made for family meals and late conversations."],[2,"Rest","Room for everyone","Three bedrooms and three bathrooms, so nobody waits in the morning."]],
+    hl:[{t:"The whole home is yours",d:"An entire 3BHK for up to 8 guests, with no shared spaces.",i:"home"},{t:"3 bedrooms, 3 baths",d:"Three bedrooms including a king room, with a bathroom for each.",i:"bed"},{t:"Cook like home",d:"Full kitchen with a Samsung refrigerator and cooking basics.",i:"chef"},{t:"Pets welcome",d:"Bring your pets along; smoking is allowed outdoors.",i:"paw"}],
+    rooms:[[2,"Bedroom 1","King bed · mountain air"],[8,"Bedroom 2","Bright and spacious"],[15,"Bedroom 3","Calm and comfortable"],[19,"Dining hall","Big table for the whole group"],[23,"Kitchen","Samsung fridge & cooking basics"]],
+    gal:[1,3,2,19,23],order:[0,1,6,26,3,19,21,22,7,2,8,9,12,13,15,16,17,18,10,4,23,11,14,20,24],
+    amen:{"Bedrooms & bath":["3 bedrooms (king bed in Bedroom 1)","3 bathrooms","Hot water","Shampoo","Towels, bed sheets & soap","Iron"],"Kitchen & dining":["Full kitchen","Samsung refrigerator","Pots, pans & cooking basics","Large dining hall"],"Entertainment":["40\" HDTV with Netflix, Prime Video & Disney+"],"Work":["Fast Wi-Fi · 213 Mbps","Dedicated workspace"],"Outdoors & parking":["Outdoor furniture","Free parking on premises"],"Policies":["Pets allowed","Smoking outdoors only"]},
+    score:null,revs:[],
+    near:[["Dreamland Adventure","1.2 km"],["Sengulam Dam Park","1.7 km"],["Prakrithi Multi Cuisine Restaurant","2.0 km"],["Munnar Town","Anachal side"]],
+    rules:[["Guests","Up to 8"],["Pets","Allowed"],["Smoking","Outdoors only"],["Quiet hours","Respected"]],
+    airbnb:"https://www.airbnb.co.in/rooms/1827314678322926915",book:26
   },
   forest:{
-    name:"Forest Cottage",full:"Princess de Mansion · Charming Two-Bedroom Getaway",place:"Letchmi Estate · near Munnar",select:2,
+    name:"Forest Cottage",full:"Princess de Mansion · Forest Cottage",place:"Letchmi Estate · near Munnar",select:2,
     host:"1792925630754386513",ids:["b0fbc71e-50dd-4b19-a3f5-afeed3d59459","0801071c-d21e-479b-9d6b-fe8a93ec0c2d","ec201b89-d387-4773-b07a-2e3ef6f69602","2f879bfe-88f9-4c1b-bf1c-725e02a3d381","90f61a21-7730-470c-b8b7-86108774e789","3088a8ec-2eba-4bf1-b66b-018364bdf348","2aa5a2b0-3e06-443b-b710-8f84f6b3a090","27929bde-5821-4228-b2e9-94870e0caee3","d9f2afb5-adc4-4061-9779-b49b62458ce1","7e9bc9da-926d-47e6-b150-0e02f6171f48","58a9f80e-2a69-4802-a99c-46906086c549","3402a434-5f39-4130-a3ab-cdfbd224a941","87011901-21ee-4790-b599-ac639c04ee1b","cc2e3e49-3b87-47f1-96e9-4bcc390f39bb","d0b616df-a96f-4caf-b9d0-3647225ff43a","d681467d-f426-4cab-83e4-b59e3b6dcc36","5808f553-9d30-4868-8e2d-1c2e13d19179","6b88ac7f-ec36-46a4-845d-461400a940ec","fc8a8460-d63d-4b02-8e1c-52abb0c188f4","148fa668-b048-4101-9863-f06324e83bc6","25c56924-c126-4102-8e4b-0271bb8d9c80"],
-    hero:0,gal:[4,3,9,5,6],order:[0,4,9,5,12,3,8,13,15,10,2,6,7,1,11,14,16,17,18,19],
+    hero:0,tag:"Come for the forest. Stay for the peace.",
+    badge:["5.0","Guest favourite"],
     chips:["2 bedrooms","2 queen beds","Private balconies","101 Mbps Wi-Fi","Pets welcome"],
-    rating:"5.0",reviews:"Guest favourite · 8 reviews",
-    text:["Escape the busy city and immerse yourself in nature at our charming two-bedroom forest cottage, surrounded by lush greenery, fresh mountain air and the soothing sounds of the forest.","Both bedrooms open onto spacious private balconies. Whether it's a weekend escape, a family holiday or a refreshing retreat, come for the beauty of the forest and stay for the peace and comfort."],
-    beds:[["Bedroom 1","1 queen bed"],["Bedroom 2","1 queen bed"]],
-    facts:[["Bedrooms","2"],["Bathroom","Private, attached"],["Wi-Fi","101 Mbps"],["TV","32\" with Netflix & Prime"],["Nearby","Viripara Waterfalls 3.6 km"]],
-    amen:["Forest views","Private balconies","32\" HDTV with Netflix","Fast Wi-Fi","Free parking","Pets welcome","Lockable bedrooms","Homemade meals on request","Bonfire & barbecue"],
-    revs:[["Clean rooms, good hospitality, and a peaceful atmosphere. We had a wonderful stay.","Shad"],["One of my best stays… highly recommended for a peaceful getaway.","Godson"],["The staff was proactive and responding. They were cooperative and happily attended us.","Bhavya"]],
-    airbnb:"https://www.airbnb.co.in/rooms/1792925630754386513"
+    intro:"A charming two-bedroom forest cottage reached through tea estates, surrounded by lush greenery, fresh mountain air and the soothing sounds of the forest.",
+    facts:[["2","Bedrooms"],["2","Balconies"],["5.0","Guest rating"],["101","Mbps Wi-Fi"]],
+    story:[[0,"Arrive","Through the tea estate","The road winds through Letchmi tea estate before the cottage appears in the trees."],[4,"Morning","Your own forest balcony","Each bedroom opens onto a spacious private balcony facing the woods."],[3,"Rest","Quiet, clean rooms","Two queen bedrooms, cosy and calm, with nothing but forest sounds."],[9,"Evening","Fire, food & stars","Bonfire, barbecue and homemade dinners, arranged on request."]],
+    hl:[{t:"In the forest",d:"Inside the private Pulimoottil estate, wrapped in green and tea-estate views.",i:"leaf"},{t:"A balcony each",d:"Both bedrooms open onto spacious balconies for privacy and gathering.",i:"home"},MEALS,{t:"Easy check-in",d:"Self check-in, with caretakers Febin and Angel on site to help anytime.",i:"key"}],
+    rooms:[[3,"Bedroom 1","Queen bed · opens to a balcony"],[8,"Bedroom 2","Queen bed · opens to a balcony"],[4,"The Balconies","Forest views from both rooms"],[11,"Bathroom","Private, attached"]],
+    gal:[4,3,9,5,6],order:[0,4,9,5,12,3,8,13,15,10,2,6,7,1,11,14,16,17,18,19],
+    amen:{"Bedrooms":["2 queen beds","Bed linen & hangers","Lock on bedroom door","Private balconies"],"Bathroom":["Hairdryer","Shampoo & body soap","Hot water"],"Entertainment":["32\" HDTV with Netflix, Prime Video, Disney+ & Apple TV","Bonfire, DJ & barbecue on request"],"Food":["Homemade breakfast, lunch & dinner on request","Barbecue on request"],"Connectivity":["Fast Wi-Fi · 101 Mbps"],"Arrival & help":["Self check-in","Caretakers on site","Free parking on premises","Pets allowed"]},
+    score:["5.0","Guest rating · 8 reviews"],
+    revs:[["I had one of my best stays at this property… highly recommended for a peaceful getaway.","Godson"],["A perfect place for a family getaway! The staff are friendly, welcoming, and always ready to help.","Sk Ariz"],["The road is filled with amazing views and no crowd. Wifi is best and the good restaurant nearby.","Chirag"],["The homestay passes through Letchmi tea estate which glorifies your Munnar trip experience.","Govinda"],["Clean rooms, good hospitality, and a peaceful atmosphere. We had a wonderful stay.","Shad"],["Very calm and peaceful area. Highly recommended.","Muhammed Fayiz"]],
+    near:[["Viripara Waterfalls","3.6 km"],["Letchmi tea estate","On the drive in"],["Munnar Town","About 11 km"]],
+    rules:[["Check-in","Self check-in"],["Pets","Allowed"],["Smoking","Outdoors only"],["Quiet hours","Respected"],["Winter","Can drop below 0°C"]],
+    airbnb:"https://www.airbnb.co.in/rooms/1792925630754386513",book:6
   },
   nest:{
-    name:"Munnar Forest Nest",full:"Munnar Forest Nest · Cottages & Safari Tents",place:"Karadipara · Munnar",select:3,
+    name:"Munnar Forest Nest",full:"Munnar Forest Nest · Cottages & Safari Tents",place:"Karadippara · 11.5 km from Munnar",select:3,
     local:"forestnest/",ids:["WhatsApp Image 2026-12-04 at 2.14.08 PM (1).jpeg","WhatsApp Image 2026-12-04 at 2.14.09 PM.jpeg","WhatsApp Image 2026-12-04 at 2.14.04 PM.jpeg","WhatsApp Image 2026-12-04 at 2.13.53 PM.jpeg","WhatsApp Image 2026-12-04 at 2.14.08 PM.jpeg","WhatsApp Image 2026-12-04 at 2.14.07 PM (1).jpeg","WhatsApp Image 2026-12-04 at 2.14.00 PM.jpeg","WhatsApp Image 2026-12-04 at 2.14.06 PM.jpeg","WhatsApp Image 2026-12-04 at 2.13.55 PM.jpeg","WhatsApp Image 2026-12-04 at 2.13.57 PM.jpeg","WhatsApp Image 2026-12-04 at 2.14.02 PM.jpeg","WhatsApp Image 2026-12-04 at 2.13.57 PM (1).jpeg","WhatsApp Image 2026-12-04 at 2.13.58 PM (1).jpeg","WhatsApp Image 2026-12-04 at 2.13.58 PM.jpeg"],
-    hero:0,gal:[1,2,3,4,5],order:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],
-    chips:["Cottages","Safari tents","Forest setting","Garden walks","Misty nights"],
-    rating:"",reviews:"",
-    text:["Hidden among towering old trees on a rocky hillside, Munnar Forest Nest brings together bright red cottages and safari tents, linked by stone paths and gardens.","Wake up to sunlight streaming through the forest, spend the day outdoors, and watch the mist roll in as the lamps come on at night."],
-    beds:[["Cottage rooms","Double bed, private bathroom"],["Safari tents","Double bed, sit-out with chairs"]],
-    facts:[["Stay types","Cottages & tents"],["Setting","Forest hillside"],["Location","Karadipara, Munnar"],["Directions","Google Maps"]],
-    amen:["Forest views","Safari tents","Cottage rooms","Sitting area","Garden & stone paths","Outdoor benches","Parking","Night lighting"],
-    revs:[],video:"forestnest/"+encodeURIComponent("WhatsApp Video 2026-12-04 at 2.14.09 PM.mp4"),poster:"forestnest/"+encodeURIComponent("WhatsApp Image 2026-12-04 at 2.14.09 PM.jpeg"),
-    map:"https://maps.app.goo.gl/Y5ytBxZx8BkBB6mn7"
+    hero:0,tag:"A home away from home, deep in the trees.",
+    badge:["4.1","MakeMyTrip"],
+    chips:["Cottages","Safari tents","Forest hillside","Caretaker","Housekeeping"],
+    intro:"Red cottages and safari tents tucked beneath towering old trees on a rocky hillside, joined by stone paths, gardens and lamplit stairways.",
+    facts:[["2","Ways to stay"],["4.1","Guest rating"],["11.5","Km to Munnar"],["12 PM","Check-in"]],
+    story:[[0,"Arrive","Into the forest","Stone steps, tall trees and bright cottages hidden on the hillside."],[4,"Morning","Sun through the trees","Wake to light streaming through the forest canopy."],[1,"Stay","Safari tents","Proper beds under canvas, with a private sit-out under the trees."],[7,"Night","When the mist rolls in","Lamps glow along the paths as cool mist settles over the camp."]],
+    hl:[{t:"Cottages or tents",d:"Choose a bright cottage room or a safari tent under the trees.",i:"tent"},{t:"Forest all around",d:"Towering old trees, rocky slopes and gardens on every side.",i:"leaf"},{t:"Looked after",d:"A caretaker and housekeeping on site throughout your stay.",i:"key"},{t:"Easy to find",d:"Karadippara, 11.5 km from Munnar, with Google Maps directions.",i:"pin"}],
+    rooms:[[3,"Cottage room","Double bed · bright and airy"],[6,"Cottage room","Garden-facing, filled with light"],[1,"Safari tent","Double bed · private sit-out"],[11,"Sitting room","Sofas, coffee table & washbasin"]],
+    gal:[1,2,3,4,5],order:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],
+    amen:{"Stay types":["Cottage rooms","Safari tents"],"Rooms":["Double beds","Clean, modern bathrooms","Wardrobe & mirror","Sitting room with sofas"],"Outdoors":["Forest & hillside views","Gardens & stone paths","Outdoor benches","Tent sit-outs with chairs","Path lighting at night"],"Service":["Caretaker","Housekeeping","Parking"]},
+    score:["4.1","MakeMyTrip · 27 ratings"],revs:[],
+    video:"forestnest/"+encodeURIComponent("WhatsApp Video 2026-12-04 at 2.14.09 PM.mp4"),poster:"forestnest/"+encodeURIComponent("WhatsApp Image 2026-12-04 at 2.14.09 PM.jpeg"),
+    near:[["Munnar Town","11.5 km"],["Karadippara","Location"]],
+    rules:[["Check-in","12 PM"],["Check-out","12 PM"],["Primary guest","18+ with ID"],["ID accepted","Aadhaar, passport, driving licence"],["Couples","Unmarried couples allowed"],["Pets","Not allowed"],["Outside food","Not allowed"]],
+    map:"https://maps.app.goo.gl/Y5ytBxZx8BkBB6mn7",book:8
   }
 };
 const src=(k,i,w)=>STAYS[k].local?`${STAYS[k].local}${encodeURIComponent(STAYS[k].ids[i])}`:CDN(STAYS[k].host,STAYS[k].ids[i],w);
@@ -615,38 +712,42 @@ document.getElementById('sgrid').innerHTML=card('heritage',true)+card('cottage')
 const stayEl=document.getElementById('stay');
 function renderStay(k){const s=STAYS[k];curStay=k;
   const others=Object.keys(STAYS).filter(x=>x!==k);
+  const words=s.name.split(' ');const half=Math.ceil(words.length/2);
   stayEl.innerHTML=`
-  <div class="sbar"><button class="back" data-act="close"><span>←</span>All stays</button><div class="nm">${s.name}</div><a class="btn btn-gold" href="#reserve" data-book="${k}">Reserve</a></div>
-  <div class="shero"><img src="${src(k,s.hero,1440)}" alt="${s.name}"><div class="in"><div class="eyebrow" style="color:var(--gold2)">${s.place}</div><h2>${s.name}</h2><div class="chips">${s.chips.map(c=>`<span>${c}</span>`).join('')}</div></div></div>
-  <div class="wrap">
-    <div class="sgal">${s.gal.map(i=>`<div data-lb="${s.order.indexOf(i)}"><img src="${src(k,i,960)}" alt="" loading="lazy"></div>`).join('')}</div>
+  <div class="sbar" id="sbar"><button class="back" data-act="close"><span>←</span>All stays</button><div class="nm">${s.name}</div><a class="btn btn-gold" href="#reserve" data-book="${k}">Reserve</a></div>
+  <header class="shero"><img src="${src(k,s.hero,1440)}" alt="${s.name}">
+    ${s.badge?`<div class="rbadge"><b>${s.badge[0]}</b><small>${s.badge[1]}</small></div>`:''}
+    <div class="in"><div class="eyebrow">${s.place}</div><h2><span><i>${words.slice(0,half).join(' ')}</i></span><span><i>${words.slice(half).join(' ')}</i></span></h2><p class="tag">${s.tag}</p><div class="chips">${s.chips.map(c=>`<span>${c}</span>`).join('')}</div></div></header>
+  <section class="sintro"><div class="wrap"><div class="eyebrow">Welcome</div><p class="big">${s.intro}</p><div class="sfacts">${s.facts.map(f=>`<div><b>${f[0]}</b><small>${f[1]}</small></div>`).join('')}</div></div></section>
+  <section class="sstory" style="height:${s.story.length*100}svh"><div class="sstage">${s.story.map((x,i)=>`<div class="sscene${i?'':' on'}"><img src="${src(k,x[0],1440)}" alt="" loading="lazy"><div class="cap"><div class="eyebrow">${x[1]}</div><h3>${x[2]}</h3><p>${x[3]}</p></div></div>`).join('')}<div class="sdots">${s.story.map((x,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div></section>
+  <section class="wrap" style="padding-top:clamp(80px,11vw,140px)"><div class="eyebrow">Why guests love it</div><h2 class="sh3" style="margin-top:14px">The little things, <em>done well.</em></h2>
+    <div class="shl">${s.hl.map(h=>`<div class="rv"><div class="ic">${IC[h.i]||IC.leaf}</div><h5>${h.t}</h5><p>${h.d}</p></div>`).join('')}</div></section>
+  <section class="wrap" style="padding-top:clamp(80px,11vw,140px)"><div class="eyebrow">Where you'll stay</div><h2 class="sh3" style="margin-top:14px">Rooms & <em>spaces</em></h2>
+    <div class="sroom">${s.rooms.map(r=>`<div class="rm rv" data-lb="${Math.max(0,s.order.indexOf(r[0]))}"><div class="ph"><img src="${src(k,r[0],960)}" alt="" loading="lazy"></div><h4>${r[1]}</h4><p>${r[2]}</p></div>`).join('')}</div></section>
+  <section class="wrap" style="padding-top:clamp(80px,11vw,140px)"><div class="eyebrow">Gallery</div><h2 class="sh3" style="margin-top:14px">Every <em>corner</em></h2>
+    <div class="sgal">${s.gal.map((i,n)=>`<div data-lb="${Math.max(0,s.order.indexOf(i))}"><img src="${src(k,i,960)}" alt="" loading="lazy">${n===4?`<span class="more">View all ${s.order.length} photos</span>`:''}</div>`).join('')}</div>
     <div class="sall">${s.order.map((i,j)=>`<div data-lb="${j}"><img src="${src(k,i,320)}" alt="" loading="lazy"></div>`).join('')}</div>
-    <div class="sinfo">
-      <div>
-        <div class="eyebrow">About this stay</div>
-        <h2 class="title" style="margin-bottom:0">${s.full}</h2>
-        ${s.text.map(t=>`<p class="lead">${t}</p>`).join('')}
-        <h3 class="sh3" style="margin-top:50px">Where you'll sleep</h3>
-        <div class="beds">${s.beds.map(b=>`<div><b>${b[0]}</b><small>${b[1]}</small></div>`).join('')}</div>
-        <h3 class="sh3" style="margin-top:50px">What this place offers</h3>
-        <div class="samen">${s.amen.map(a=>`<span>${a}</span>`).join('')}</div>
-      </div>
-      <aside class="ssum">
-        ${s.rating?`<div class="rate">${s.rating}<small>${s.reviews}</small></div>`:''}
-        <ul>${s.facts.map(f=>`<li><span>${f[0]}</span><span>${f[1]}</span></li>`).join('')}</ul>
-        <a class="btn btn-gold" href="#reserve" data-book="${k}">Enquire on WhatsApp</a>
-        ${s.map?`<a class="btn" href="${s.map}" target="_blank" rel="noopener">Get directions</a>`:''}
-        ${s.airbnb?`<a class="btn" href="${s.airbnb}" target="_blank" rel="noopener">View on Airbnb</a>`:''}
-      </aside>
-    </div>
-    ${s.video?`<h3 class="sh3">Take a look inside</h3><div class="svid"><video src="${s.video}" poster="${s.poster}" controls muted playsinline preload="metadata"></video></div>`:''}
-    ${s.revs.length?`<h3 class="sh3">What guests say</h3><div class="srev">${s.revs.map(r=>`<blockquote>“${r[0]}”<cite>${r[1]} · Airbnb guest</cite></blockquote>`).join('')}</div>`:''}
-    <div class="snext sbody" style="padding-top:40px"><div class="eyebrow">Also from our family</div><div class="sgrid">${others.map(x=>card(x)).join('')}</div></div>
-  </div>`;
-  stayEl.querySelectorAll('.rv').forEach(e=>e.classList.add('on'));
+    ${s.video?`<div class="svid rv"><video src="${s.video}" poster="${s.poster}" controls muted playsinline preload="metadata"></video></div>`:''}</section>
+  <section class="sdark"><div class="wrap"><div class="eyebrow">What this place offers</div><h2 class="title" style="margin-bottom:0">Everything you need, <em>nothing you don't.</em></h2>
+    <div class="sam">${Object.entries(s.amen).map(([g,l])=>`<div class="rv"><h6>${g}</h6><ul>${l.map(a=>`<li>${a}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
+  ${s.revs.length?`<section style="padding-top:clamp(80px,11vw,140px)"><div class="wrap srs"><div><div class="eyebrow">Guest stories</div><h2 class="sh3" style="margin-top:14px">In their <em>words</em></h2></div>${s.score?`<div class="score">${s.score[0]}<small>${s.score[1]}</small></div>`:''}</div>
+    <div class="srevs">${s.revs.map(r=>`<blockquote>${r[0]}<cite>${r[1]} · Airbnb guest</cite></blockquote>`).join('')}</div></section>`:(s.score?`<section class="wrap srs" style="padding-top:clamp(80px,11vw,140px)"><div><div class="eyebrow">Guest rating</div><h2 class="sh3" style="margin-top:14px">Loved by <em>guests</em></h2></div><div class="score">${s.score[0]}<small>${s.score[1]}</small></div></section>`:'')}
+  <section class="wrap swhere"><div class="rv"><div class="eyebrow">Location</div><h2 class="sh3" style="margin-top:14px">Getting <em>there</em></h2><p class="lead" style="margin-top:16px">${s.place}. ${s.map?'Tap below for turn-by-turn directions in Google Maps.':'Exact directions are shared after booking.'}</p>
+    <ul class="snear" style="margin-top:20px">${s.near.map(n=>`<li><b>${n[0]}</b><span>${n[1]}</span></li>`).join('')}</ul>
+    ${s.map?`<a class="btn btn-gold" style="margin-top:26px" href="${s.map}" target="_blank" rel="noopener">Get directions</a>`:''}</div>
+    <div class="srules rv"><div class="eyebrow">Good to know</div><ul style="margin-top:14px">${s.rules.map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('')}</ul></div></section>
+  <section class="sbook"><img src="${src(k,s.book,1440)}" alt="" loading="lazy"><div class="wrap"><div class="eyebrow" style="color:var(--gold2)">Reserve</div><h2 style="margin-top:12px">Your stay at<br><em>${s.name}</em></h2><p>Send your dates on WhatsApp and get the best direct price from the hosts.</p>
+    <div class="ctas"><a class="btn btn-gold" href="#reserve" data-book="${k}">Enquire on WhatsApp</a>${s.airbnb?`<a class="btn btn-ghost" href="${s.airbnb}" target="_blank" rel="noopener">View on Airbnb</a>`:''}${s.map?`<a class="btn btn-ghost" href="${s.map}" target="_blank" rel="noopener">Directions</a>`:''}</div></div></section>
+  <section class="snext"><div class="wrap"><div class="eyebrow">Also from our family</div><h2 class="sh3" style="margin-top:14px">More <em>stays</em></h2><div class="sgrid">${others.map(x=>card(x)).join('')}</div></div></section>`;
   stayEl.scrollTop=0;
+  const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');sio.unobserve(e.target)}}),{root:stayEl,threshold:.15});
+  stayEl.querySelectorAll('.rv').forEach(e=>sio.observe(e));
 }
-function openStay(k,push=true){renderStay(k);stayEl.classList.add('open');stayEl.setAttribute('aria-hidden','false');document.body.classList.add('lock');if(push)history.pushState({stay:k},'','#stay-'+k);else if(location.hash!=='#stay-'+k)history.replaceState({stay:k},'','#stay-'+k)}
+function stayScroll(){const bar=document.getElementById('sbar');if(bar)bar.classList.toggle('solid',stayEl.scrollTop>stayEl.clientHeight*.7);
+  const st=stayEl.querySelector('.sstory');if(!st)return;const r=st.getBoundingClientRect();const sc=[...st.querySelectorAll('.sscene')],d=[...st.querySelectorAll('.sdots i')];
+  const p=Math.min(.999,Math.max(0,-r.top/(r.height-stayEl.clientHeight)));const i=Math.floor(p*sc.length);sc.forEach((x,j)=>x.classList.toggle('on',j===i));d.forEach((x,j)=>x.classList.toggle('on',j===i));}
+stayEl.addEventListener('scroll',stayScroll,{passive:true});
+function openStay(k,push=true){renderStay(k);setTimeout(stayScroll,50);stayEl.classList.add('open');stayEl.setAttribute('aria-hidden','false');document.body.classList.add('lock');if(push)history.pushState({stay:k},'','#stay-'+k);else if(location.hash!=='#stay-'+k)history.replaceState({stay:k},'','#stay-'+k)}
 function closeStay(fromPop){stayEl.classList.remove('open');stayEl.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(!fromPop&&location.hash.startsWith('#stay-'))history.back()}
 function bookStay(k){const s=STAYS[k];document.getElementById('stayselect').selectedIndex=s.select;closeStay();setTimeout(()=>document.getElementById('reserve').scrollIntoView({behavior:'smooth'}),450)}
 let curStay=null;
