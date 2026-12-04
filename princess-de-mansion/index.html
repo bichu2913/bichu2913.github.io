@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Princess de Mansion · Heritage Villa in Munnar</title>
 <meta name="description" content="A heritage 2BHK villa inside Letchmi Estate, 11 km from Munnar town. Mountain views, chef-cooked meals, bonfire nights.">
+<meta name="theme-color" content="#1f2a22">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Princess de Mansion · Stays in Munnar">
+<meta property="og:description" content="Heritage villa, cottages and forest tents near Munnar. Chef-cooked meals, tea-estate views, bonfire nights.">
+<meta property="og:image" content="https://a0.muscache.com/im/pictures/hosting/Hosting-1790234001103730967/original/9bc01610-5eae-4896-815f-198a918f4c5c.jpeg?im_w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f2a22'/%3E%3Cpath d='M12 44 L16 20 L26 32 L32 14 L38 32 L48 20 L52 44 Z' fill='none' stroke='%23c9a45c' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -39,7 +46,7 @@ a{color:inherit;text-decoration:none}
 /* ---------- nav ---------- */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;color:#fff;transition:.5s var(--ease)}
 nav.solid{background:rgba(244,238,227,.92);backdrop-filter:blur(12px);color:var(--ink);padding:14px 5vw;box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:20px;letter-spacing:.14em;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;font-family:var(--serif);font-size:20px;letter-spacing:.14em;text-transform:uppercase}
 .logo svg{width:28px;height:28px}
 nav ul{display:flex;gap:34px;list-style:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 nav ul a{opacity:.85;transition:.3s}nav ul a:hover{opacity:1;color:var(--gold)}
@@ -116,7 +123,7 @@ h2.title{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,64px)
 h2.title em{color:var(--gold)}
 .lead{font-size:16px;line-height:1.85;color:var(--muted);max-width:52ch}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(42,33,25,.12);margin-top:40px;border-top:1px solid rgba(42,33,25,.12);border-bottom:1px solid rgba(42,33,25,.12)}
-.facts div{background:var(--cream);padding:22px 4px}
+.facts>div{background:var(--cream);padding:26px 14px;text-align:center}
 .facts b{display:block;font-family:var(--serif);font-size:44px;font-weight:400;line-height:1}
 .facts small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 @media(max-width:520px){.facts{grid-template-columns:repeat(2,1fr)}}
@@ -196,9 +203,9 @@ h2.title em{color:var(--gold)}
 .hosts .eyebrow{color:var(--gold2)}
 .hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(244,238,227,.15);margin-top:50px}
 @media(max-width:860px){.hgrid{grid-template-columns:1fr}}
-.hgrid>div{background:var(--forest);padding:34px 28px 34px 0}
-@media(max-width:860px){.hgrid>div{padding:26px 0}}
-.hgrid .ini{width:58px;height:58px;padding:0;border-radius:50%;border:1px solid var(--gold2);display:flex;align-items:center;justify-content:center;line-height:1;font-family:var(--serif);font-size:26px;color:var(--gold2);margin-bottom:18px}
+.hgrid>div{background:var(--forest);padding:40px 30px;text-align:center}
+@media(max-width:860px){.hgrid>div{padding:34px 22px}}
+.hgrid .ini{width:58px;height:58px;padding:0;border-radius:50%;border:1px solid var(--gold2);display:flex;align-items:center;justify-content:center;line-height:1;font-family:var(--serif);font-size:26px;color:var(--gold2);margin:0 auto 18px}
 .hgrid h4{font-family:var(--serif);font-weight:400;font-size:30px}
 .hgrid small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
 .hgrid p{font-size:14px;line-height:1.75;opacity:.75;margin-top:12px}
@@ -269,7 +276,7 @@ body.lock{overflow:hidden}
 .shero .chips span{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 14px;font-size:12px}
 .shero .rbadge{position:absolute;z-index:2;right:5vw;top:96px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 16px;text-align:center}
 .shero .rbadge b{display:block;font-family:var(--serif);font-size:28px;font-weight:500;line-height:1}
-.shero .rbadge small{font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.shero .rbadge small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
 /* intro */
 .sintro{padding:clamp(80px,12vw,150px) 0 clamp(60px,9vw,110px);text-align:center}
 .sintro p.big{font-family:var(--serif);font-size:clamp(26px,3.8vw,48px);line-height:1.25;max-width:24ch;margin:20px auto 0}
@@ -306,8 +313,9 @@ body.lock{overflow:hidden}
 .shl{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(42,33,25,.12);border-top:1px solid rgba(42,33,25,.12);border-bottom:1px solid rgba(42,33,25,.12);margin-top:40px}
 @media(max-width:900px){.shl{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.shl{grid-template-columns:1fr}}
-.shl>div{background:var(--cream);padding:30px 24px 30px 0}
-.shl .ic{width:46px;height:46px;flex:0 0 46px;padding:0;box-sizing:border-box;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);margin-bottom:18px}
+.shl>div{background:var(--cream);padding:38px 26px;text-align:center}
+@media(max-width:520px){.shl>div{padding:32px 18px}}
+.shl .ic{width:46px;height:46px;flex:0 0 46px;padding:0;box-sizing:border-box;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);margin:0 auto 18px}
 .shl .ic svg{width:20px;height:20px}
 .shl h5{font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.15}
 .shl p{font-size:14px;line-height:1.7;color:var(--muted);margin-top:8px}
@@ -398,14 +406,21 @@ form input:focus{border-color:var(--gold)}
 form .btn{grid-column:1/-1;justify-content:center;margin-top:8px}
 form .note{grid-column:1/-1;text-align:center;font-size:12px;color:var(--muted)}
 form .note a{color:var(--gold);text-decoration:underline}
+form .fmsg{grid-column:1/-1;font-size:13px;line-height:1.5;min-height:0;margin:0;color:var(--muted)}
+form .fmsg:empty{display:none}
+form .fmsg.err{color:#a3392b}
+form .fmsg.ok{color:#2f6b3f}
+form input[aria-invalid=true]{border-color:#a3392b}
 
 footer{background:#121a14;color:rgba(244,238,227,.7);padding:60px 0 40px;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer .logo{color:var(--cream)}
 
 .wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.3s}
+.wa.hide{opacity:0;transform:scale(.6);pointer-events:none}
 .wa:hover{transform:scale(1.08)}
 .wa svg{width:30px;height:30px;fill:#fff}
+@media(max-width:600px){.wa{width:50px;height:50px;right:14px;bottom:14px}.wa svg{width:26px;height:26px}}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:1.1s var(--ease)}
@@ -607,13 +622,14 @@ footer .logo{color:var(--cream)}
       <p class="lead">Send your dates and we will reply on WhatsApp with availability and the best direct price.</p>
     </div>
     <form id="bform" class="rv">
-      <label>Check-in<input type="date" name="in" required></label>
-      <label>Check-out<input type="date" name="out" required></label>
-      <label>Guests<select name="g"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select></label>
+      <label>Check-in<input type="date" name="in" id="din" required></label>
+      <label>Check-out<input type="date" name="out" id="dout" required></label>
+      <label>Guests<select name="g" id="guests"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option><option>7 guests</option><option>8 guests</option><option>More than 8</option></select></label>
       <label>Stay<select name="s" id="stayselect"><option>Heritage Villa</option><option>Princess Cottage</option><option>Forest Cottage</option><option>Munnar Forest Nest</option></select></label>
-      <label class="full">Your name<input name="n" placeholder="Full name" required></label>
+      <label class="full">Your name<input name="n" id="nm" placeholder="Full name" autocomplete="name" minlength="2" maxlength="60" required></label>
+      <p class="fmsg full" id="fmsg" role="status" aria-live="polite"></p>
       <button class="btn btn-gold" type="submit">Send enquiry on WhatsApp</button>
-      <p class="note">Prefer Airbnb? <a href="https://www.airbnb.co.in/rooms/1790234001103730967" target="_blank" rel="noopener">Book on Airbnb</a></p>
+      <p class="note" id="abnote">Prefer Airbnb? <a id="ablink" href="https://www.airbnb.co.in/rooms/1790234001103730967" target="_blank" rel="noopener">Book on Airbnb</a></p>
     </form>
   </div>
 </section>
@@ -777,7 +793,7 @@ function closeStay(fromPop){if(!stayEl.classList.contains('open'))return;lb.clas
 const menuEl=document.getElementById('menu');
 function openMenu(){menuEl.classList.add('open');menuEl.setAttribute('aria-hidden','false');document.body.classList.add('lock')}
 function closeMenu(){if(!menuEl.classList.contains('open'))return;menuEl.classList.remove('open');menuEl.setAttribute('aria-hidden','true');if(!stayEl.classList.contains('open'))document.body.classList.remove('lock')}
-function bookStay(k){const s=STAYS[k];document.getElementById('stayselect').selectedIndex=s.select;closeStay();setTimeout(()=>document.getElementById('reserve').scrollIntoView({behavior:'smooth'}),450)}
+function bookStay(k){const s=STAYS[k];document.getElementById('stayselect').selectedIndex=s.select;syncStay();closeStay();setTimeout(()=>document.getElementById('reserve').scrollIntoView({behavior:'smooth'}),450)}
 let curStay=null,lbOn=false,lbHist=false;
 document.addEventListener('click',e=>{const t=e.target;const rb=t.closest('[data-rail]');if(rb){rail(+rb.dataset.rail);return}if(t.closest('[data-act=close]')){closeStay();return}if(t.closest('[data-act=menu]')){openMenu();return}if(t.closest('[data-act=menu-close]')){closeMenu();return}if(t.closest('#menu a')){closeMenu();return}const bk=t.closest('[data-book]');if(bk){e.preventDefault();bookStay(bk.dataset.book);return}const l=t.closest('[data-lb]');if(l&&curStay){lbOpen(curStay,+l.dataset.lb);return}const c=t.closest('.scard');if(!c)return;const k=c.dataset.stay;if(k==='heritage'&&!stayEl.classList.contains('open')){document.getElementById('top').scrollIntoView({behavior:'smooth'});return}openStay(k,!stayEl.classList.contains('open'))});
 addEventListener('popstate',()=>{if(lbHist){lbHist=false;return}if(lb.classList.contains('open')){lb.classList.remove('open');lbOn=false;return}closeMenu();const m=location.hash.match(/^#stay-(\w+)/);if(m&&STAYS[m[1]]){if(!(stayEl.classList.contains('open')&&curStay===m[1]))openStay(m[1],false)}else closeStay(true)});
@@ -828,9 +844,36 @@ rb.forEach((b,i)=>b.onclick=()=>setR(i));setR(0);
 
 /* booking -> WhatsApp */
 const waLink=msg=>WHATSAPP?`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`:null;
-document.getElementById('bform').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
-  const msg=`Hello! I'd like to book ${f.get('s')}.\nCheck-in: ${f.get('in')}\nCheck-out: ${f.get('out')}\nGuests: ${f.get('g')}\nName: ${f.get('n')}`;
-  const l=waLink(msg);if(l)window.open(l,'_blank');else alert('Demo: this will open WhatsApp with:\n\n'+msg);};
+const din=document.getElementById('din'),dout=document.getElementById('dout'),fmsg=document.getElementById('fmsg'),gsel=document.getElementById('guests'),ssel=document.getElementById('stayselect');
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
+const nice=v=>parse(v).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const addDays=(v,n)=>{const d=parse(v);d.setDate(d.getDate()+n);return iso(d)};
+const CAP={"Princess Cottage":8};
+const AB={"Heritage Villa":STAYS.heritage.airbnb,"Princess Cottage":STAYS.cottage.airbnb,"Forest Cottage":STAYS.forest.airbnb,"Munnar Forest Nest":null};
+function say(t,cls){fmsg.textContent=t;fmsg.className='fmsg full'+(cls?' '+cls:'')}
+function nights(){return din.value&&dout.value?Math.round((parse(dout.value)-parse(din.value))/864e5):0}
+function syncDates(){const today=iso(new Date());const max=addDays(today,540);din.min=today;din.max=max;
+  if(din.value&&din.value<today)din.value=today;
+  dout.min=din.value?addDays(din.value,1):addDays(today,1);dout.max=addDays(max,30);
+  if(din.value&&dout.value&&dout.value<=din.value)dout.value=addDays(din.value,1);
+  [din,dout].forEach(i=>i.removeAttribute('aria-invalid'));
+  const n=nights();if(n>0)say(`${n} night${n>1?'s':''} · ${nice(din.value)} → ${nice(dout.value)}`);else if(!fmsg.classList.contains('err'))say('')}
+function syncStay(){const v=ssel.value,l=AB[v];document.getElementById('abnote').style.display=l?'':'none';if(l)document.getElementById('ablink').href=l;
+  const cap=CAP[v];[...gsel.options].forEach((o,i)=>{o.disabled=cap?(i+1>cap):false});if(gsel.selectedOptions[0].disabled)gsel.selectedIndex=cap-1}
+din.addEventListener('change',()=>{syncDates();if(din.value&&!dout.value){dout.value=addDays(din.value,1);syncDates()}});
+dout.addEventListener('change',syncDates);ssel.addEventListener('change',syncStay);
+syncDates();syncStay();
+document.getElementById('bform').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const today=iso(new Date());
+  const name=(f.get('n')||'').trim().replace(/\s+/g,' ');
+  if(!din.value||din.value<today){din.setAttribute('aria-invalid','true');din.focus();return say('Please choose a check-in date from today onwards.','err')}
+  if(!dout.value||dout.value<=din.value){dout.setAttribute('aria-invalid','true');dout.focus();return say('Check-out must be at least one day after check-in.','err')}
+  if(nights()>60){dout.setAttribute('aria-invalid','true');return say('For stays longer than 60 nights, please message us directly.','err')}
+  if(name.length<2||!/[\p{L}]/u.test(name)){const n=document.getElementById('nm');n.setAttribute('aria-invalid','true');n.focus();return say('Please enter your name.','err')}
+  document.getElementById('nm').removeAttribute('aria-invalid');const n=nights();
+  const msg=`Hello! I'd like to book ${f.get('s')}.\nCheck-in: ${nice(din.value)}\nCheck-out: ${nice(dout.value)} (${n} night${n>1?'s':''})\nGuests: ${f.get('g')}\nName: ${name}`;
+  const l=waLink(msg);if(l){window.open(l,'_blank','noopener');say('Opening WhatsApp with your enquiry…','ok')}else say('Demo mode: once the WhatsApp number is added, this opens WhatsApp with your dates, guests and name filled in.','ok')};
+{const wa=document.getElementById('wa'),on=new Set();const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));wa.classList.toggle('hide',on.size>0)},{threshold:.05});o.observe(document.getElementById('bform'));o.observe(document.querySelector('footer'))}
 if(WHATSAPP)document.getElementById('wa').href=waLink('Hello! I have a question about Princess de Mansion.');
 onScroll();
 </script>
