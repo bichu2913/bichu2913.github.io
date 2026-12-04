@@ -275,8 +275,8 @@ body.lock{overflow:hidden}
 .sintro p.big{font-family:var(--serif);font-size:clamp(26px,3.8vw,48px);line-height:1.25;max-width:24ch;margin:20px auto 0}
 .sfacts{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,5vw,70px);margin-top:50px}
 .sfacts div{text-align:center}
-.sintro .w{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
-.sintro.on .w{opacity:1;transform:none;filter:none}
+.sintro .w{opacity:.14;transition:opacity .5s}
+.sintro .w.on{opacity:1}
 .sintro .eyebrow,.sfacts>div{opacity:0;transform:translateY(24px);transition:1s var(--ease)}
 .sintro.on .eyebrow,.sintro.on .sfacts>div{opacity:1;transform:none}
 .sintro.on .sfacts>div:nth-child(1){transition-delay:.9s}.sintro.on .sfacts>div:nth-child(2){transition-delay:1.05s}.sintro.on .sfacts>div:nth-child(3){transition-delay:1.2s}.sintro.on .sfacts>div:nth-child(4){transition-delay:1.35s}
@@ -737,7 +737,7 @@ function renderStay(k){const s=STAYS[k];curStay=k;
   <header class="shero"><img src="${src(k,s.hero,1440)}" alt="${s.name}">
     ${s.badge?`<div class="rbadge"><b>${s.badge[0]}</b><small>${s.badge[1]}</small></div>`:''}
     <div class="in"><div class="eyebrow">${s.place}</div><h2><span><i>${words.slice(0,half).join(' ')}</i></span><span><i>${words.slice(half).join(' ')}</i></span></h2><p class="tag">${s.tag}</p><div class="chips">${s.chips.map(c=>`<span>${c}</span>`).join('')}</div></div></header>
-  <section class="sintro"><div class="wrap"><div class="eyebrow">Welcome</div><p class="big">${s.intro.split(' ').map((w,i)=>`<span class="w" style="transition-delay:${(i*0.035).toFixed(3)}s">${w}</span>`).join(' ')}</p><div class="sfacts">${s.facts.map(f=>`<div><b>${f[0]}</b><small>${f[1]}</small></div>`).join('')}</div></div></section>
+  <section class="sintro"><div class="wrap"><div class="eyebrow">Welcome</div><p class="big">${s.intro.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</p><div class="sfacts">${s.facts.map(f=>`<div><b${/^\d+(\.\d+)?$/.test(f[0])?` data-count="${f[0]}" data-dec="${(f[0].split('.')[1]||'').length}"`:''}>${f[0]}</b><small>${f[1]}</small></div>`).join('')}</div></div></section>
   <section class="sstory" style="height:${s.story.length*100}svh"><div class="sstage">${s.story.map((x,i)=>`<div class="sscene${i?'':' on'}"><img src="${src(k,x[0],1440)}" alt="" loading="lazy"><div class="cap"><div class="eyebrow">${x[1]}</div><h3>${x[2]}</h3><p>${x[3]}</p></div></div>`).join('')}<div class="sdots">${s.story.map((x,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div></section>
   <section class="wrap" style="padding-top:clamp(80px,11vw,140px)"><div class="eyebrow">Why guests love it</div><h2 class="sh3" style="margin-top:14px">The little things, <em>done well.</em></h2>
     <div class="shl">${s.hl.map(h=>`<div class="rv"><div class="ic">${IC[h.i]||IC.leaf}</div><h5>${h.t}</h5><p>${h.d}</p></div>`).join('')}</div></section>
@@ -759,11 +759,15 @@ function renderStay(k){const s=STAYS[k];curStay=k;
     <div class="ctas"><a class="btn btn-gold" href="#reserve" data-book="${k}">Enquire on WhatsApp</a>${s.airbnb?`<a class="btn btn-ghost" href="${s.airbnb}" target="_blank" rel="noopener">View on Airbnb</a>`:''}${s.map?`<a class="btn btn-ghost" href="${s.map}" target="_blank" rel="noopener">Directions</a>`:''}</div></div></section>
   <section class="snext"><div class="wrap"><div class="eyebrow">Also from our family</div><h2 class="sh3" style="margin-top:14px">More <em>stays</em></h2><div class="sgrid">${others.map(x=>card(x)).join('')}</div><div class="shome"><button class="btn btn-gold" data-act="close">← Back to home</button></div></div></section>`;
   stayEl.scrollTop=0;
-  const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');sio.unobserve(e.target)}}),{root:stayEl,threshold:.15});
+  const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');sio.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(count)}}),{root:stayEl,threshold:.15});
+  stayEl.querySelectorAll('.sroom .ph,.sgal>div,.svid').forEach(e=>e.classList.add('clip'));
   stayEl.querySelectorAll('section.wrap>.eyebrow,section.wrap>.sh3,.srs>div,.sdark .wrap>.eyebrow,.sdark .wrap>.title,.snext .wrap>.eyebrow,.snext .wrap>.sh3,.sbook .wrap>*,.srevs blockquote,.sgal,.sall,.shome').forEach(e=>e.classList.add('rv'));
-  stayEl.querySelectorAll('.rv,.sintro').forEach(e=>sio.observe(e));
+  stayEl.querySelectorAll('.rv,.sintro,.clip').forEach(e=>sio.observe(e));
 }
 function stayScroll(){const bar=document.getElementById('sbar');if(bar)bar.classList.toggle('solid',stayEl.scrollTop>stayEl.clientHeight*.7);
+  const vh=stayEl.clientHeight,pb=stayEl.querySelector('.sintro p.big');if(pb){const ww=pb.querySelectorAll('.w'),r0=pb.getBoundingClientRect(),q=Math.min(1,Math.max(0,(vh*.85-r0.top)/(r0.height+vh*.5))),n=Math.floor(q*ww.length+.001);ww.forEach((w,i)=>w.classList.toggle('on',i<n))}
+  const hi=stayEl.querySelector('.shero .in');if(hi){const y=stayEl.scrollTop;hi.style.transform=y<vh?`translateY(${y*.35}px)`:'';hi.style.opacity=y<vh?Math.max(0,1-y/(vh*.7)):0}
+  const bi=stayEl.querySelector('.sbook img');if(bi){const r=bi.parentNode.getBoundingClientRect();if(r.top<vh&&r.bottom>0)bi.style.transform=`translateY(${(r.top+r.height/2-vh/2)*-.12}px) scale(1.15)`}
   const st=stayEl.querySelector('.sstory');if(!st)return;const r=st.getBoundingClientRect();const sc=[...st.querySelectorAll('.sscene')],d=[...st.querySelectorAll('.sdots i')];
   const p=Math.min(.999,Math.max(0,-r.top/(r.height-stayEl.clientHeight)));const i=Math.floor(p*sc.length);sc.forEach((x,j)=>x.classList.toggle('on',j===i));d.forEach((x,j)=>x.classList.toggle('on',j===i));}
 stayEl.addEventListener('scroll',stayScroll,{passive:true});
