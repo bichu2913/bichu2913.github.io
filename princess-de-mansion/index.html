@@ -213,7 +213,8 @@ h2.title em{color:var(--gold)}
 .ogrid p{font-size:13px;margin-top:6px;opacity:.7}
 .ogrid .tag{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 
-.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+@media(min-width:1100px){.sgrid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:860px){.sgrid{grid-template-columns:1fr}}
 .scard{all:unset;cursor:pointer;display:block;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;color:#fff;-webkit-tap-highlight-color:transparent}
 @media(max-width:860px){.scard{aspect-ratio:4/3.4}}
@@ -276,6 +277,8 @@ body.lock{overflow:hidden}
 .srev blockquote{background:#fff;border-radius:8px;padding:26px;font-family:var(--serif);font-size:21px;line-height:1.4}
 .srev cite{display:block;margin-top:14px;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .sh3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,44px);margin-top:clamp(60px,8vw,90px)}
+.svid{margin-top:24px;border-radius:8px;overflow:hidden;background:#000;max-width:520px}
+.svid video{display:block;width:100%;max-height:80vh}
 .snext{margin-top:clamp(70px,9vw,110px);padding-top:40px;border-top:1px solid rgba(42,33,25,.12)}
 .snext .sgrid{margin-top:24px}
 /* lightbox */
@@ -498,7 +501,7 @@ footer .logo{color:var(--cream)}
 <!-- OTHER STAYS -->
 <section class="others" id="stays">
   <div class="wrap">
-    <div class="rv"><div class="eyebrow">More from our family</div><h2 class="title">Our stays in <em>Munnar</em></h2><p class="lead">Three private homes, one family of hosts. Tap a stay to explore it.</p></div>
+    <div class="rv"><div class="eyebrow">More from our family</div><h2 class="title">Our stays in <em>Munnar</em></h2><p class="lead">Four stays, one family of hosts. Tap a stay to explore it.</p></div>
     <div class="sgrid" id="sgrid"></div>
   </div>
 </section>
@@ -516,7 +519,7 @@ footer .logo{color:var(--cream)}
       <label>Check-in<input type="date" name="in" required></label>
       <label>Check-out<input type="date" name="out" required></label>
       <label>Guests<select name="g"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select></label>
-      <label>Stay<select name="s" id="stayselect"><option>Heritage Villa</option><option>Princess Cottage</option><option>Forest Cottage</option></select></label>
+      <label>Stay<select name="s" id="stayselect"><option>Heritage Villa</option><option>Princess Cottage</option><option>Forest Cottage</option><option>Munnar Forest Nest</option></select></label>
       <label class="full">Your name<input name="n" placeholder="Full name" required></label>
       <button class="btn btn-gold" type="submit">Send enquiry on WhatsApp</button>
       <p class="note">Prefer Airbnb? <a href="https://www.airbnb.co.in/rooms/1790234001103730967" target="_blank" rel="noopener">Book on Airbnb</a></p>
@@ -590,11 +593,24 @@ const STAYS={
     amen:["Forest views","Private balconies","32\" HDTV with Netflix","Fast Wi-Fi","Free parking","Pets welcome","Lockable bedrooms","Homemade meals on request","Bonfire & barbecue"],
     revs:[["Clean rooms, good hospitality, and a peaceful atmosphere. We had a wonderful stay.","Shad"],["One of my best stays… highly recommended for a peaceful getaway.","Godson"],["The staff was proactive and responding. They were cooperative and happily attended us.","Bhavya"]],
     airbnb:"https://www.airbnb.co.in/rooms/1792925630754386513"
+  },
+  nest:{
+    name:"Munnar Forest Nest",full:"Munnar Forest Nest · Cottages & Safari Tents",place:"Karadipara · Munnar",select:3,
+    local:"images/forest-nest/",ids:["nest-01","nest-02","nest-03","nest-04","nest-05","nest-06","nest-07","nest-08","nest-09","nest-10","nest-11","nest-12","nest-13","nest-14"],
+    hero:0,gal:[1,2,3,4,5],order:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],
+    chips:["Cottages","Safari tents","Forest setting","Garden walks","Misty nights"],
+    rating:"",reviews:"",
+    text:["Hidden among towering old trees on a rocky hillside, Munnar Forest Nest brings together bright red cottages and safari tents, linked by stone paths and gardens.","Wake up to sunlight streaming through the forest, spend the day outdoors, and watch the mist roll in as the lamps come on at night."],
+    beds:[["Cottage rooms","Double bed, private bathroom"],["Safari tents","Double bed, sit-out with chairs"]],
+    facts:[["Stay types","Cottages & tents"],["Setting","Forest hillside"],["Location","Karadipara, Munnar"],["Directions","Google Maps"]],
+    amen:["Forest views","Safari tents","Cottage rooms","Sitting area","Garden & stone paths","Outdoor benches","Parking","Night lighting"],
+    revs:[],video:"images/forest-nest/nest-tents.mp4",poster:"images/forest-nest/nest-tents-poster.jpg",
+    map:"https://maps.app.goo.gl/Y5ytBxZx8BkBB6mn7"
   }
 };
-const src=(k,i,w)=>CDN(STAYS[k].host,STAYS[k].ids[i],w);
+const src=(k,i,w)=>STAYS[k].local?`${STAYS[k].local}${STAYS[k].ids[i]}.jpg`:CDN(STAYS[k].host,STAYS[k].ids[i],w);
 const card=(k,here)=>{const s=STAYS[k];return `<button class="scard rv" data-stay="${k}">${here?'<span class="here">You are here</span>':''}<img src="${src(k,s.hero,960)}" alt="${s.name}" loading="lazy"><span class="in"><small>${s.place}</small><h4>${s.name}</h4><p>${s.chips.slice(0,3).join(' · ')}</p><span class="go">Explore stay →</span></span></button>`};
-document.getElementById('sgrid').innerHTML=card('heritage',true)+card('cottage')+card('forest');
+document.getElementById('sgrid').innerHTML=card('heritage',true)+card('cottage')+card('forest')+card('nest');
 
 const stayEl=document.getElementById('stay');
 function renderStay(k){const s=STAYS[k];curStay=k;
@@ -616,12 +632,14 @@ function renderStay(k){const s=STAYS[k];curStay=k;
         <div class="samen">${s.amen.map(a=>`<span>${a}</span>`).join('')}</div>
       </div>
       <aside class="ssum">
-        <div class="rate">${s.rating}<small>${s.reviews}</small></div>
+        ${s.rating?`<div class="rate">${s.rating}<small>${s.reviews}</small></div>`:''}
         <ul>${s.facts.map(f=>`<li><span>${f[0]}</span><span>${f[1]}</span></li>`).join('')}</ul>
         <a class="btn btn-gold" href="#reserve" data-book="${k}">Enquire on WhatsApp</a>
-        <a class="btn" href="${s.airbnb}" target="_blank" rel="noopener">View on Airbnb</a>
+        ${s.map?`<a class="btn" href="${s.map}" target="_blank" rel="noopener">Get directions</a>`:''}
+        ${s.airbnb?`<a class="btn" href="${s.airbnb}" target="_blank" rel="noopener">View on Airbnb</a>`:''}
       </aside>
     </div>
+    ${s.video?`<h3 class="sh3">Take a look inside</h3><div class="svid"><video src="${s.video}" poster="${s.poster}" controls muted playsinline preload="metadata"></video></div>`:''}
     ${s.revs.length?`<h3 class="sh3">What guests say</h3><div class="srev">${s.revs.map(r=>`<blockquote>“${r[0]}”<cite>${r[1]} · Airbnb guest</cite></blockquote>`).join('')}</div>`:''}
     <div class="snext sbody" style="padding-top:40px"><div class="eyebrow">Also from our family</div><div class="sgrid">${others.map(x=>card(x)).join('')}</div></div>
   </div>`;
